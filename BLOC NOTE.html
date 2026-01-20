@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Bloc-notes Vidéo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    body, html {
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    video.bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    .overlay {
+      background-color: rgba(0,0,0,0.5);
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      z-index: 0;
+    }
+
+    .topbar {
+      width: 100%;
+      background-color: #1c1c1c;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 10;
+      box-shadow: 0 4px 10px rgba(255, 255, 255, 0.1);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: white;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: orange;
+    }
+
+    .menu {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      transition: color 0.3s;
+    }
+
+    .menu a:hover {
+      color: orange;
+    }
+
+    .clock {
+      background-color: #333;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: bold;
+      font-family: 'Times New Roman', Times, serif;
+      margin-top: 10px;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      padding: 120px 20px 40px;
+      color: white;
+      text-align: center;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    #new-note-form input, button {
+      font-size: 16px;
+      padding: 10px;
+      margin: 10px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    #title-input {
+      width: 250px;
+      max-width: 80%;
+    }
+
+    button {
+      background-color: #00796b;
+      color: white;
+      cursor: pointer;
+    }
+
+    .note-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .note {
+      background: white;
+      color: black;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 10px;
+      width: 280px;
+      max-width: 90vw;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    textarea {
+      width: 100%;
+      height: 150px;
+      margin-top: 10px;
+      border-radius: 8px;
+      padding: 10px;
+      resize: vertical;
+    }
+
+    .note-buttons {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .note-buttons button {
+      flex: 1;
+      margin: 0 5px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Barre GYLSI -->
+  <div class="topbar">
+    <div class="logo">GYL<span>SI</span></div>
+    <nav class="menu">
+      <a href="index.html">ACCUEIL</a>
+      <a href="calculatrice2.html">CALCULATRICE</a>
+      <a href="BLOC NOTE.html">BLOC NOTE</a>
+      <a href="jeu.html">JEU</a>
+      <a href="convertion.html">CONVERTISSEUR</a>
+    </nav>
+    <div class="clock" id="live-clock">--:--:--</div>
+  </div>
+
+  <!--Vidéo de fond -->
+  <video class="bg-video" autoplay muted loop>
+    <source src="video1.mp4" type="video/mp4">
+  </video>
+  <div class="overlay"></div>
+
+  <!-- Contenu Bloc-notes -->
+  <div class="content">
+    <h1>Mes Blocs-notes</h1>
+
+    <div id="new-note-form">
+      <input id="title-input" type="text" placeholder="Titre de la note..." />
+      <button onclick="addNote()">➕ Ajouter une note</button>
+    </div>
+
+    <div class="note-container" id="note-container"></div>
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const heures = now.getHours().toString().padStart(2, '0');
+      const minutes = now.getMinutes().toString().padStart(2, '0');
+      const secondes = now.getSeconds().toString().padStart(2, '0');
+      document.getElementById('live-clock').textContent = `${heures}:${minutes}:${secondes}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function addNote() {
+      const title = document.getElementById('title-input').value.trim();
+      if (!title) return alert("Veuillez entrer un titre.");
+
+      const container = document.getElementById('note-container');
+
+      const note = document.createElement('div');
+      note.className = 'note';
+
+      note.innerHTML = `
+        <div class="note-title"><strong>${title}</strong></div>
+        <textarea placeholder="Contenu..."></textarea>
+        <div class="note-buttons">
+          <button onclick="downloadNote(this)">💾</button>
+          <button onclick="deleteNote(this)">🗑️</button>
+        </div>
+      `;
+
+      container.appendChild(note);
+      document.getElementById('title-input').value = '';
+    }
+
+    function downloadNote(button) {
+      const noteDiv = button.closest('.note');
+      const title = noteDiv.querySelector('.note-title').textContent;
+      const content = noteDiv.querySelector('textarea').value;
+
+      const blob = new Blob([content], { type: 'text/plain' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `${title}.txt`;
+      link.click();
+    }
+
+    function deleteNote(button) {
+      const noteDiv = button.closest('.note');
+      if (confirm("Supprimer ce bloc-notes ?")) {
+        noteDiv.remove();
+      }
+    }
+  </script>
+</body>
+</html>

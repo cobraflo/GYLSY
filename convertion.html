@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Convertisseur d'unités avec historique</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    body {
+      padding-top: 90px;
+      background: url('./frozen-lake-sunset-scenery-nature-alberta-canada-uhdpaper.com-4K-8.2859.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+    }
+
+    h1, label, #result, #history h2 {
+      color: white;
+      text-shadow: 1px 1px 2px black;
+    }
+
+    select, input[type="number"] {
+      background-color: rgba(255, 255, 255, 0.85);
+      color: #000;
+      font-weight: bold;
+      border-radius: 6px;
+      border: none;
+      padding: 10px;
+      margin-bottom: 10px;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    button {
+      background-color: orange;
+      color: black;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 10px;
+      width: 160px;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #ff8000;
+    }
+
+    #result {
+      background-color: rgba(0, 0, 0, 0.6);
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    #history {
+      margin-top: 30px;
+      border-top: 1px solid #ccc;
+      padding-top: 15px;
+    }
+
+    #historyList {
+      background-color: rgba(255, 255, 255, 0.8);
+      color: black;
+      font-weight: bold;
+      border-radius: 8px;
+      padding: 10px;
+      max-height: 200px;
+      overflow-y: auto;
+      list-style-type: none;
+    }
+
+    #historyList li {
+      border-bottom: 1px solid #ccc;
+      padding: 8px;
+    }
+
+    /* Bande supérieure GYLSI */
+    .topbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 80px;
+      background-color: #1c1c1c;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      z-index: 10;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    }
+
+    .logo {
+      font-size: 24px;
+      color: white;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: orange;
+    }
+
+    .menu a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    .menu a:hover {
+      color: orange;
+    }
+
+    .clock {
+      background: #333;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: bold;
+    }
+
+    .container {
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Bande supérieure GYLSI -->
+  <div class="topbar">
+    <div class="logo">GY<span>LSI</span></div>
+    <div class="menu">
+      <a href="index.html">ACCUEIL</a>
+      <a href="calculatrice2.html">CALCULATRICE</a>
+      <a href="BLOC NOTE.html">BLOC NOTE</a>
+      <a href="jeu.html">JEU</a>
+      <a href="convertion.html">CONVERTISSEUR</a>
+    </div>
+    <div class="clock" id="clock">00:00:00</div>
+  </div>
+
+  <!-- Contenu principal -->
+  <div class="container">
+    <h1>Convertisseur d'unités</h1>
+
+    <label for="category">Catégorie :</label>
+    <select id="category">
+      <option value="mass">Masse</option>
+      <option value="volume">Volume</option>
+      <option value="energy">Énergie</option>
+      <option value="temperature">Température</option>
+      <option value="speed">Vitesse</option>
+      <option value="distance">Distance</option>
+    </select>
+
+    <label for="inputValue">Valeur à convertir :</label>
+    <input type="number" id="inputValue" step="any" />
+
+    <label for="fromUnit">De :</label>
+    <select id="fromUnit"></select>
+
+    <label for="toUnit">Vers :</label>
+    <select id="toUnit"></select>
+
+    <button id="convertBtn">Convertir</button>
+
+    <div id="result"></div>
+
+    <div id="history">
+      <h2>Historique des conversions</h2>
+      <ul id="historyList"></ul>
+    </div>
+  </div>
+
+  <!-- Script logique -->
+  <script>
+    const units = {
+      mass: {
+        units: {
+          "kg": {name: "Kilogramme", factor: 1},
+          "g": {name: "Gramme", factor: 0.001},
+          "mg": {name: "Milligramme", factor: 0.000001},
+          "lb": {name: "Livre", factor: 0.453592},
+          "oz": {name: "Once", factor: 0.0283495}
+        }
+      },
+      volume: {
+        units: {
+          "l": {name: "Litre", factor: 1},
+          "ml": {name: "Millilitre", factor: 0.001},
+          "m3": {name: "Mètre cube", factor: 1000},
+          "ft3": {name: "Pied cube", factor: 28.3168},
+          "gal": {name: "Gallon (US)", factor: 3.78541}
+        }
+      },
+      energy: {
+        units: {
+          "J": {name: "Joule", factor: 1},
+          "kJ": {name: "Kilojoule", factor: 1000},
+          "cal": {name: "Calorie", factor: 4.184},
+          "kcal": {name: "Kilocalorie", factor: 4184},
+          "Wh": {name: "Watt-heure", factor: 3600}
+        }
+      },
+      temperature: {
+        units: {
+          "C": {name: "Celsius"},
+          "F": {name: "Fahrenheit"},
+          "K": {name: "Kelvin"}
+        }
+      },
+      speed: {
+        units: {
+          "m/s": {name: "Mètre/seconde", factor: 1},
+          "km/h": {name: "Kilomètre/heure", factor: 0.277778},
+          "mph": {name: "Mile/heure", factor: 0.44704},
+          "ft/s": {name: "Pied/seconde", factor: 0.3048},
+          "kn": {name: "Noeud", factor: 0.514444}
+        }
+      },
+      distance: {
+        units: {
+          "m": {name: "Mètre", factor: 1},
+          "km": {name: "Kilomètre", factor: 1000},
+          "cm": {name: "Centimètre", factor: 0.01},
+          "mm": {name: "Millimètre", factor: 0.001},
+          "mi": {name: "Mile", factor: 1609.34},
+          "yd": {name: "Yard", factor: 0.9144},
+          "ft": {name: "Pied", factor: 0.3048},
+          "in": {name: "Pouce", factor: 0.0254}
+        }
+      }
+    };
+
+    const categorySelect = document.getElementById("category");
+    const fromUnitSelect = document.getElementById("fromUnit");
+    const toUnitSelect = document.getElementById("toUnit");
+    const inputValue = document.getElementById("inputValue");
+    const convertBtn = document.getElementById("convertBtn");
+    const resultDiv = document.getElementById("result");
+    const historyList = document.getElementById("historyList");
+    const clock = document.getElementById("clock");
+
+    let history = [];
+
+    function fillUnitSelectors(category) {
+      const unitsList = units[category].units;
+      fromUnitSelect.innerHTML = "";
+      toUnitSelect.innerHTML = "";
+      for (const key in unitsList) {
+        const name = unitsList[key].name + " (" + key + ")";
+        const option1 = new Option(name, key);
+        const option2 = new Option(name, key);
+        fromUnitSelect.appendChild(option1);
+        toUnitSelect.appendChild(option2);
+      }
+      fromUnitSelect.selectedIndex = 0;
+      toUnitSelect.selectedIndex = 1;
+    }
+
+    function convertTemperature(value, from, to) {
+      let tempC = from === "C" ? value : from === "F" ? (value - 32) * 5 / 9 : value - 273.15;
+      return to === "C" ? tempC : to === "F" ? (tempC * 9 / 5) + 32 : tempC + 273.15;
+    }
+
+    function convertGeneral(value, from, to, category) {
+      const fromFactor = units[category].units[from].factor;
+      const toFactor = units[category].units[to].factor;
+      return value * fromFactor / toFactor;
+    }
+
+    function addToHistory(text) {
+      history.push(text);
+      if (history.length > 10) history.shift();
+      historyList.innerHTML = history.map(h => `<li>${h}</li>`).reverse().join('');
+    }
+
+    convertBtn.addEventListener("click", () => {
+      const cat = categorySelect.value;
+      const val = parseFloat(inputValue.value);
+      const from = fromUnitSelect.value;
+      const to = toUnitSelect.value;
+
+      if (isNaN(val)) return alert("Entrez une valeur valide.");
+      if (from === to) return alert("Choisissez deux unités différentes.");
+
+      const result = cat === "temperature"
+        ? convertTemperature(val, from, to)
+        : convertGeneral(val, from, to, cat);
+
+      const rounded = Math.round(result * 100000) / 100000;
+      const text = `${val} ${from} = ${rounded} ${to}`;
+      resultDiv.textContent = text;
+      addToHistory(text);
+    });
+
+    categorySelect.addEventListener("change", () => {
+      fillUnitSelectors(categorySelect.value);
+      resultDiv.textContent = "";
+    });
+
+    function updateClock() {
+      const now = new Date();
+      clock.textContent = now.toLocaleTimeString();
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    fillUnitSelectors(categorySelect.value);
+  </script>
+</body>
+</html>

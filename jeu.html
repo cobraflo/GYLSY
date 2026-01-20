@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Jeu des 10 Devinettes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    html, body {
+      font-family: Arial, sans-serif;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    video#backgroundVideo {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      min-width: 100%;
+      min-height: 100%;
+      z-index: -1;
+      object-fit: cover;
+    }
+
+    audio#backgroundMusic {
+      display: none;
+    }
+
+    /* Bande supérieure GYLSI */
+    .topbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 80px;
+      background-color: #1c1c1c;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      z-index: 10;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    }
+
+    .logo {
+      font-size: 24px;
+      color: white;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: orange;
+    }
+
+    .menu a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    .menu a:hover {
+      color: orange;
+    }
+
+    .clock {
+      background: #333;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: bold;
+    }
+
+    /* Contenu du jeu */
+    .content {
+      padding-top: 100px;
+      padding-bottom: 50px;
+      color: white;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.5);
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    #question {
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      font-size: 16px;
+      width: 60%;
+      max-width: 300px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 10px;
+      cursor: pointer;
+      background-color: orange;
+      color: black;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #ffaa00;
+    }
+
+    #response, #score {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #00FF00;
+    }
+
+    #restartBtn {
+      display: none;
+      background-color: #ffcc00;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+
+  
+  <div class="topbar">
+    <div class="logo">GY<span>LSI</span></div>
+    <div class="menu">
+      <a href="index.html">ACCUEIL</a>
+      <a href="calculatrice2.html">CALCULATRICE</a>
+      <a href="BLOC NOTE.html">BLOC NOTE</a>
+      <a href="jeu.html">JEU</a>
+      <a href="convertion.html">CONVERTISSEUR</a>
+    </div>
+    <div class="clock" id="clock">00:00:00</div>
+  </div>
+
+  <video autoplay muted loop id="backgroundVideo">
+    <source src="video2.mp4" type="video/mp4">
+    Votre navigateur ne supporte pas la vidéo HTML5.
+  </video>
+
+  <!-- Jeu -->
+  <div class="content">
+    <h1>Jeu des 10 Devinettes</h1>
+    <div id="question"></div>
+    <input type="text" id="answerInput" placeholder="Ta réponse ici">
+    <br>
+    <button onclick="checkAnswer()">Répondre</button>
+    <div id="response"></div>
+    <div id="score"></div>
+    <button id="restartBtn" onclick="restartGame()">Recommencer</button>
+  </div>
+
+  <!-- Script logique -->
+  <script>
+    const riddles = [
+      { question: "Je suis jaune, courbé, et les singes m’adorent. Qui suis-je ?", answer: "banane" },
+      { question: "Je commence la nuit et finis le matin. Qui suis-je ?", answer: "sommeil" },
+      { question: "Plus je suis grand, moins tu me vois. Qui suis-je ?", answer: "obscurité" },
+      { question: "J’ai des feuilles, mais je ne suis pas un arbre. Qui suis-je ?", answer: "livre" },
+      { question: "Je vole sans ailes et pleure sans yeux. Qui suis-je ?", answer: "nuage" },
+      { question: "Je suis dans ton assiette mais aussi dans la mer. Qui suis-je ?", answer: "poisson" },
+      { question: "Je me lève sans jamais marcher. Qui suis-je ?", answer: "soleil" },
+      { question: "J’ai une tête mais pas de corps. Qui suis-je ?", answer: "pièce" },
+      { question: "Je peux être cassé sans être touché. Qui suis-je ?", answer: "promesse" },
+      { question: "Je suis partout mais invisible. Qui suis-je ?", answer: "air" }
+    ];
+
+    let shuffled, current, score;
+
+    const questionBox = document.getElementById("question");
+    const responseBox = document.getElementById("response");
+    const scoreBox = document.getElementById("score");
+    const restartBtn = document.getElementById("restartBtn");
+
+    function startGame() {
+      shuffled = riddles.sort(() => 0.5 - Math.random()).slice(0, 10);
+      current = 0;
+      score = 0;
+      responseBox.textContent = "";
+      scoreBox.textContent = "";
+      restartBtn.style.display = "none";
+      showQuestion();
+    }
+
+    function showQuestion() {
+      questionBox.textContent = `${current + 1}. ${shuffled[current].question}`;
+    }
+
+    function checkAnswer() {
+      const userInput = document.getElementById("answerInput").value.trim().toLowerCase();
+      const correctAnswer = shuffled[current].answer.toLowerCase();
+
+      if (userInput === correctAnswer) {
+        responseBox.textContent = "✅ Bonne réponse !";
+        score++;
+      } else {
+        responseBox.textContent = `❌ Mauvaise réponse. C'était : ${shuffled[current].answer}`;
+      }
+
+      current++;
+      document.getElementById("answerInput").value = "";
+
+      if (current < 10) {
+        setTimeout(() => {
+          responseBox.textContent = "";
+          showQuestion();
+        }, 2000);
+      } else {
+        setTimeout(() => {
+          responseBox.textContent = "";
+          questionBox.textContent = "🎉 Fin du jeu !";
+          scoreBox.textContent = `Ton score : ${score} / 10`;
+          restartBtn.style.display = "inline-block";
+        }, 2000);
+      }
+    }
+
+    function restartGame() {
+      startGame();
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("clock").textContent = now.toLocaleTimeString();
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    startGame();
+  </script>
+
+</body>
+</html>

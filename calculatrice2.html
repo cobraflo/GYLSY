@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculatrice Scientifique GYLSI</title>
+  <style>
+    * {
+      font-family: 'Times New Roman', Times, serif;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding-top: 90px;
+      background-image: url('./rose-flower-close-up-nature-digital-art-4k-wallpaper-uhdpaper.com-417@5@d.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      flex-direction: column;
+    }
+
+    .topbar {
+      width: 100%;
+      background-color: #1c1c1c;
+      display: flex;
+      align-items: center;
+      padding: 15px 40px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 999;
+      box-shadow: 0 4px 10px rgba(255, 255, 255, 0.1);
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      color: white;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: orange;
+    }
+
+    .menu {
+      display: flex;
+      gap: 25px;
+      margin-left: 50px;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      transition: color 0.3s;
+    }
+
+    .menu a:hover {
+      color: orange;
+    }
+
+    .clock {
+      margin-left: auto;
+      background-color: #333;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: bold;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    .container {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .calculator {
+      background: rgba(23, 23, 23, 0.95);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+      width: 360px;
+    }
+
+    .display {
+      width: 100%;
+      height: 50px;
+      font-size: 2rem;
+      text-align: right;
+      margin-bottom: 15px;
+      border: 1px solid #dc9a9a;
+      border-radius: 10px;
+      padding: 5px 10px;
+      user-select: none;
+      color: rgb(221, 41, 41);
+      background: #f5b0b0;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      padding: 15px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 10px;
+      background-color: #e0e0e0;
+      transition: background-color 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    button:hover {
+      background-color: #d5d5d5;
+    }
+
+    .operator {
+      background-color: #ff9800;
+      color: white;
+    }
+
+    .equal {
+      background-color: #4caf50;
+      color: white;
+    }
+
+    .clear {
+      background-color: #f44336;
+      color: white;
+    }
+
+    .message {
+      height: 20px;
+      color: red;
+      font-weight: bold;
+      margin-top: 10px;
+      text-align: center;
+      user-select: none;
+    }
+
+    .history-box {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      width: 250px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .history-box h3 {
+      text-align: center;
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+    }
+
+    .history-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .history-list li {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .remove-btn {
+      background: #f44336;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="logo">GYL<span>SI</span></div>
+    <nav class="menu">
+      <a href="index.html">ACCUEIL</a>
+      <a href="calculatrice2.html">CALCULATRICE</a>
+      <a href="BLOC NOTE.html">BLOC NOTE</a>
+      <a href="jeu.html">JEU</a>
+      <a href="convertion.html">CONVERTISSEUR</a>
+    </nav>
+    <div class="clock" id="live-clock">--:--:--</div>
+  </div>
+
+  <div class="container">
+    <div class="calculator">
+      <input type="text" id="display" class="display" disabled />
+      <div class="buttons">
+        <button onclick="appendFunc('sin(')">sin</button>
+        <button onclick="appendFunc('cos(')">cos</button>
+        <button onclick="appendFunc('tan(')">tan</button>
+        <button onclick="appendFunc('sqrt(')">√</button>
+
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button class="operator" onclick="appendOperator('/')">÷</button>
+
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button class="operator" onclick="appendOperator('*')">×</button>
+
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button class="operator" onclick="appendOperator('-')">−</button>
+
+        <button onclick="append('0')">0</button>
+        <button onclick="append(',')">,</button>
+        <button onclick="append(')')">)</button>
+        <button class="operator" onclick="appendOperator('+')">+</button>
+
+        <button onclick="appendFunc('pow(')">xʸ</button>
+        <button onclick="appendFunc('log(')">log</button>
+        <button onclick="appendFunc('exp(')">exp</button>
+        <button class="equal" onclick="calculate()">=</button>
+
+        <button class="clear" onclick="clearDisplay()">C</button>
+      </div>
+      <div class="message" id="message"></div>
+    </div>
+
+    <div class="history-box">
+      <h3>Historique</h3>
+      <ul id="history" class="history-list"></ul>
+    </div>
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const heures = now.getHours().toString().padStart(2, '0');
+      const minutes = now.getMinutes().toString().padStart(2, '0');
+      const secondes = now.getSeconds().toString().padStart(2, '0');
+      document.getElementById('live-clock').textContent = `${heures}:${minutes}:${secondes}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    let expressionJS = "";
+    let expressionDisplay = "";
+    const funcMap = {
+      "sin(": "sin(",
+      "cos(": "cos(",
+      "tan(": "tan(",
+      "sqrt(": "√(",
+      "pow(": "pow(",
+      "log(": "log(",
+      "exp(": "exp("
+    };
+
+    function appendFunc(func) {
+      expressionJS += func; // Sans Math. ici, on l'ajoute plus tard dans calculate()
+      expressionDisplay += funcMap[func] || func;
+      updateDisplay();
+      clearMessage();
+    }
+
+    function appendOperator(op) {
+      expressionJS += op;
+      expressionDisplay += op;
+      updateDisplay();
+      clearMessage();
+    }
+
+    function append(char) {
+      if (char === ',') {
+        expressionJS += '.'; // Pour JS (eval), '.' est le séparateur décimal
+        expressionDisplay += ','; // Affichage utilisateur
+      } else {
+        expressionJS += char;
+        expressionDisplay += char;
+      }
+      updateDisplay();
+      clearMessage();
+    }
+
+    function updateDisplay() {
+      document.getElementById('display').value = expressionDisplay;
+    }
+
+    function clearDisplay() {
+      expressionJS = "";
+      expressionDisplay = "";
+      updateDisplay();
+      clearMessage();
+    }
+
+    function clearMessage() {
+      document.getElementById('message').textContent = "";
+    }
+
+    function calculate() {
+      const message = document.getElementById('message');
+      try {
+        let exprToEval = expressionJS
+          .replace(/pow\(/g, "Math.pow(")
+          .replace(/sin\(/g, "Math.sin(")
+          .replace(/cos\(/g, "Math.cos(")
+          .replace(/tan\(/g, "Math.tan(")
+          .replace(/sqrt\(/g, "Math.sqrt(")
+          .replace(/log\(/g, "Math.log(")
+          .replace(/exp\(/g, "Math.exp(");
+
+        let result = eval(exprToEval);
+        if (!isFinite(result) || isNaN(result)) throw new Error("Erreur");
+
+        let resultDisplay = result.toString().replace('.', ',');
+        addToHistory(expressionDisplay, resultDisplay);
+
+        expressionJS = result.toString();
+        expressionDisplay = resultDisplay;
+        updateDisplay();
+        clearMessage();
+      } catch {
+        message.textContent = "⚠️ Erreur : vérifier votre opération";
+      }
+    }
+
+    function addToHistory(expression, result) {
+      const historyList = document.getElementById('history');
+      const li = document.createElement('li');
+      li.innerHTML = `<span>${expression} = ${result}</span>
+      <button class="remove-btn" onclick="this.parentElement.remove()">🗑️</button>`;
+      historyList.prepend(li);
+    }
+  </script>
+</body>
+</html>

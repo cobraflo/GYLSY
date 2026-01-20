@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SITE WEB</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; 
+     font-family: 'Times New Roman', Times, serif;}
+   
+  html, body {
+  height: 100%;
+  background-color: #000;
+}
+    header {
+      background-color: #222;
+      color: white;
+     
+      display: flex;
+      flex-direction: column;
+      
+    }
+
+    .logo { font-size: 2.5rem; font-weight: bold; }
+    .highlight { color: #f39c12; }
+
+    .temps { margin-bottom: 10px; }
+    #heure {
+      font-size: 1.2rem;
+      background-color: #333;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      list-style: none;
+      margin-top: 15px;
+    }
+
+    nav ul li {
+      margin: 5px 15px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #f39c12;
+    }
+
+    .hero {
+      height: 60vh;
+      background:  url('./autumn-leaves-nature-scenery-8k-wallpaper-uhdpaper.com-542@2@a.jpg') no-repeat center center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+     
+      padding: 20px;
+    }
+
+    .overlay {
+      background: rgba(0, 0, 0, 0.5);
+      padding: 30px;
+      border-radius: 10px;
+      animation: fadeIn 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 2rem;
+      transition: all 60s ease;
+    }
+
+    @media (min-width: 768px) {
+      header {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 20px 40px;
+      }
+
+      .logo { font-size: 3rem; }
+      h1 { font-size: 3rem; }
+    }
+
+    @media (max-width: 480px) {
+      nav ul { flex-direction: column; align-items: center; }
+      nav ul li { margin: 10px 0; }
+      h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">GYL<span class="highlight">SI</span></div>
+    <nav>
+      <ul>
+        <li><a href="#">ACCUEIL</a></li>
+        <li><a href="calculatrice2.html">CALCULATRICE</a></li>
+        <li><a href="BLOC NOTE.html">BLOC NOTE</a></li>
+        <li><a href="jeu.html">JEU</a></li>
+        <li><a href="convertion.html">CONVERTISSEUR</a></li>
+      </ul>
+    </nav>
+    <div class="temps">
+      <div class="moi">
+        <div id="heure">--:--:--</div>
+      </div>
+  </header>
+
+  <section class="hero">
+    <div class="overlay">
+      <h1>BIENVENUE LÀ OÙ TOUT DEVIENT PLUS FACILE</h1>
+    </div>
+  </section>
+
+  <script>
+    function updateHeure() {
+      const maintenant = new Date();
+      const heure = maintenant.toLocaleTimeString();
+      document.getElementById("heure").textContent = heure;
+    }
+    setInterval(updateHeure, 1000);
+    updateHeure();
+  </script>
+</body>
+</html>

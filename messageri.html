@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Création de CV avec téléchargement PDF</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 10px 20px;
+      background: #f0f0f0;
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgb(0 0 0 / 0.1);
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #34495e;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+    button {
+      margin-top: 20px;
+      background-color: #2980b9;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1c5980;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Création de CV</h1>
+
+<form id="cvForm">
+  <label for="fullName">Nom complet</label>
+  <input type="text" id="fullName" required placeholder="Jean Dupont" />
+
+  <label for="jobTitle">Métier / Titre</label>
+  <input type="text" id="jobTitle" placeholder="Développeur web" />
+
+  <label for="contactInfo">Contact (téléphone, email, LinkedIn)</label>
+  <textarea id="contactInfo" placeholder="Téléphone : 06 12 34 56 78&#10;Email : jean@example.com&#10;LinkedIn : linkedin.com/in/jeandupont"></textarea>
+
+  <label for="profile">Profil / Résumé</label>
+  <textarea id="profile" placeholder="Résumé de votre profil"></textarea>
+
+  <label for="experience">Expérience professionnelle</label>
+  <textarea id="experience" placeholder="Exemple :\nDéveloppeur frontend - Entreprise XYZ (2020-présent)\n- Création d'interfaces web..."></textarea>
+
+  <label for="education">

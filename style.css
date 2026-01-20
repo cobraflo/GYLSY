@@ -1,0 +1,87 @@
+ *{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+body, html {
+  height: 100%;
+}
+/* pour l'image de font */
+header {
+  position: absolute;
+  width: 100%;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+ background-color: rgba(13, 204, 214, 0.712) ;
+  z-index: 10;
+}
+/* pour lr logo */
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: rgb(219, 214, 214);
+  background-color: rgb(6, 6, 173);
+  padding: 8px 12px;
+  border: 2px solid rgb(228, 222, 222);
+}
+
+.logo .highlight {
+  color: red;
+}
+/* pour la bonde  */
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+nav ul li a {
+  color: rgb(9, 30, 30);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.hero {
+  background-image: url(./frozen-lake-sunset-scenery-nature-alberta-canada-uhdpaper.com-4K-8.2859.jpg);
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+  position: relative;
+}
+
+.overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: rgba(233, 233, 238, 0.993);
+}
+
+.overlay h1 {
+  font-size: 60px;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+/* pour l'heure */
+.temps.moi{
+top: 50%;
+left: 50%;
+background-position: center ;
+font-size: 50px;
+letter-spacing: 1px;
+
+}
+.unction.updateHeure() {
+      const maintenant = new Date();
+      const heure = maintenant.toLocaleTimeString();
+      document.getElementById("heure").textContent = heure;
+    }
+    setInterval(updateHeure, 1000);
+    updateHeure();
